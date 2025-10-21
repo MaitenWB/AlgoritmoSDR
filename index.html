@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Algoritmo SDR — Contacto</title>
+  <meta name="description" content="Landing de contacto para consultas sobre el algoritmo de prescripción de Sillas de Ruedas (SDR)." />
+  <meta name="color-scheme" content="light dark" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #0b0f14;
+      --card: #111827;
+      --text: #e5e7eb;
+      --muted: #9ca3af;
+      --accent: #00c3cd; /* guiño a paleta Wally */
+      --accent-2: #06b6d4;
+      --ok: #22c55e;
+    }
+    @media (prefers-color-scheme: light) {
+      :root { --bg: #f5f7fb; --card: #ffffff; --text: #0b1220; --muted: #55627a; }
+    }
+    * { box-sizing: border-box; }
+    html, body { height: 100%; }
+    body {
+      margin: 0;
+      font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, "Helvetica Neue", Arial, "Noto Sans";
+      color: var(--text);
+      background: radial-gradient(900px 500px at 90% -10%, #06b6d422, transparent),
+                  radial-gradient(900px 500px at -10% 110%, #11182722, transparent),
+                  var(--bg);
+      display: grid; place-items: center; padding: 24px;
+    }
+    .card {
+      width: 100%; max-width: 720px; position: relative; overflow: hidden;
+      background: var(--card); border: 1px solid #1f2937; border-radius: 24px; padding: 28px;
+      box-shadow: 0 10px 30px rgba(0,0,0,.15), inset 0 1px 0 rgba(255,255,255,.05);
+    }
+    .badge { display: inline-flex; align-items: center; gap: 8px; padding: 8px 12px; border-radius: 999px;
+             border: 1px solid #334155; color: var(--muted); font-size: 12px; background: transparent; }
+    .badge b { color: var(--text); }
+    h1 { margin: 14px 0 10px; font-size: clamp(26px, 4.5vw, 40px); line-height: 1.08; }
+    h1 .accent { background: linear-gradient(90deg, var(--accent), var(--accent-2)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+    p { margin: 12px 0 18px; color: var(--muted); font-size: 16px; line-height: 1.65; }
+    .cta {
+      display: inline-flex; align-items: center; gap: 10px; text-decoration: none; cursor: pointer;
+      font-weight: 800; letter-spacing: .02em; color: #041013; background: linear-gradient(180deg, var(--accent), var(--accent-2));
+      padding: 14px 18px; border-radius: 14px; border: 0; box-shadow: 0 10px 20px rgba(6,182,212,.28), inset 0 1px 0 #ffffff80;
+      transition: transform .12s ease, box-shadow .12s ease, filter .2s ease; transform: translateY(0);
+    }
+    .cta:hover { transform: translateY(-2px); box-shadow: 0 16px 26px rgba(6,182,212,.35); filter: saturate(1.05); }
+
+    .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 8px; }
+    .ghost { background: transparent; color: var(--text); border: 1px dashed #334155; }
+
+    .foot { margin-top: 18px; font-size: 13px; color: var(--muted); }
+    .mail { font-weight: 600; color: var(--text); }
+    .stamp { position: absolute; right: -16px; top: -16px; rotate: -12deg; z-index: 0; font-weight: 800; font-size: 12px; letter-spacing: .2em; color: #0ea5e922; border: 2px dashed #0ea5e933; border-radius: 16px; padding: 14px 18px; text-transform: uppercase; }
+  </style>
+</head>
+<body>
+  <main class="card" role="main">
+    <div class="stamp">INFO SDR</div>
+    <div class="badge">♿️ Algoritmo SDR · <b>Contacto</b></div>
+    <h1>Gracias por escanear el QR. <span class="accent">Este es el punto de contacto oficial</span>.</h1>
+    <p>
+      <strong>Para más información del algoritmo</strong> podés contactarte con las Licenciadas <b>Florencia Distefano</b> y <b>Guillermina Dri</b> al siguiente mail
+      <span class="mail">residencia.csc@gmail.com</span> con el asunto <b>“Algoritmo SDR”</b>.
+    </p>
+
+    <div class="actions">
+      <a class="cta" id="mailto" href="mailto:residencia.csc@gmail.com?subject=Algoritmo%20SDR" rel="noopener">✉️ Escribir a residencia.csc@gmail.com</a>
+      <button class="cta ghost" id="copy">📋 Copiar email</button>
+    </div>
+
+    <div class="foot">Sugerencia: en el cuerpo del mail, contanos brevemente tu caso y la etapa del proceso en la que estás.</div>
+  </main>
+
+  <script>
+    const EMAIL = 'residencia.csc@gmail.com';
+    const copyBtn = document.getElementById('copy');
+    copyBtn.addEventListener('click', () => {
+      navigator.clipboard.writeText(EMAIL).then(() => {
+        copyBtn.textContent = '✔ Copiado';
+        setTimeout(() => copyBtn.textContent = '📋 Copiar email', 1800);
+      });
+    });
+  </script>
+</body>
+</html>
